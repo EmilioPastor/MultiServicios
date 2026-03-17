@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Servicios de Multiservicios Antonio León en Córdoba: albañilería, pintura, fontanería, electricidad, desatascos, trabajos verticales, aires acondicionados y mantenimiento." />
+  <title>Servicios | Multiservicios Antonio León · Córdoba</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    .services-nav {
+      position: sticky;
+      top: 70px;
+      z-index: 100;
+      background: rgba(10,15,30,0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0;
+    }
+
+    .services-nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .services-nav-inner::-webkit-scrollbar { display: none; }
+
+    .services-nav-inner a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.25rem;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+      font-family: var(--font-heading);
+    }
+
+    .services-nav-inner a:hover,
+    .services-nav-inner a.nav-active {
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent);
+    }
+
+    .services-nav-inner a i {
+      font-size: 0.9rem;
+    }
+
+    .service-section {
+      padding: 5rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      scroll-margin-top: 140px;
+    }
+
+    .service-section:nth-child(even) {
+      background: var(--color-gray-light);
+    }
+
+    .service-section-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .service-section.reverse .service-section-inner {
+      direction: rtl;
+    }
+
+    .service-section.reverse .service-section-inner > * {
+      direction: ltr;
+    }
+
+    .service-section-icon-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 1.2;
+      max-width: 450px;
+      margin: 0 auto;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-section-icon-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .service-big-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 8rem;
+      color: rgba(255,255,255,0.2);
+    }
+
+    .service-accent-icon {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius);
+      background: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--color-white);
+      box-shadow: var(--shadow-accent);
+      z-index: 2;
+    }
+
+    .service-content-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(249,115,22,0.1);
+      color: var(--color-accent);
+      border: 1px solid rgba(249,115,22,0.2);
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .service-content h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      color: var(--color-dark);
+      margin-bottom: 1.25rem;
+    }
+
+    .service-content p {
+      color: var(--color-gray-dark);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin: 1.5rem 0;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      color: var(--color-gray-dark);
+      font-size: 0.95rem;
+    }
+
+    .service-list li i {
+      color: var(--color-accent);
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 992px) {
+      .service-section-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .service-section.reverse .service-section-inner { direction: ltr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="LOGO-multi.png" alt="Multiservicios Antonio León" />
+          <div class="nav-logo-text">
+            <span class="brand-name">Multiservicios</span>
+            <span class="brand-sub">Antonio León · Córdoba</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html" class="active">Servicios</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="tel:620410845" class="nav-phone">
+            <i class="fa-solid fa-phone"></i>
+            620 410 845
+          </a>
+          <a href="contacto.html" class="btn btn-primary">Presupuesto gratis</a>
+        </div>
+        <button class="hamburger" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <button class="mobile-menu-close"><i class="fa-solid fa-xmark fa-xl"></i></button>
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="tel:620410845" class="btn btn-primary" style="margin-top:1rem;">
+      <i class="fa-solid fa-phone"></i> 620 410 845
+    </a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Inicio</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Servicios</span>
+        </nav>
+        <h1>Nuestros Servicios</h1>
+        <p>Todo lo que necesitas para tu hogar o negocio, realizado por profesionales con experiencia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Navigation -->
+  <div class="services-nav">
+    <div class="container">
+      <div class="services-nav-inner">
+        <a href="#albanileria"><i class="fa-solid fa-trowel-bricks"></i> Albañilería</a>
+        <a href="#pintura"><i class="fa-solid fa-paintbrush"></i> Pintura</a>
+        <a href="#fontaneria"><i class="fa-solid fa-droplet"></i> Fontanería</a>
+        <a href="#desatascos"><i class="fa-solid fa-arrow-up-from-water-pump"></i> Desatascos</a>
+        <a href="#electricidad"><i class="fa-solid fa-bolt"></i> Electricidad</a>
+        <a href="#verticales"><i class="fa-solid fa-hard-hat"></i> Trab. Verticales</a>
+        <a href="#aires"><i class="fa-solid fa-wind"></i> Aires Acond.</a>
+        <a href="#mantenimiento"><i class="fa-solid fa-wrench"></i> Mantenimiento</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ALBAÑILERÍA ── -->
+  <section class="service-section" id="albanileria">
+    <div class="container">
+      <div class="service-section-inner">
+        <div class="service-section-icon-wrapper reveal-left">
+          <i class="fa-solid fa-trowel-bricks service-big-icon"></i>
+          <div class="service-accent-icon"><i class="fa-solid fa-trowel-bricks"></i></div>
+        </div>
+        <div class="service-content reveal-right">
+          <span class="service-content-tag"><i class="fa-solid fa-trowel-bricks"></i> Albañilería</span>
+          <h2>Todo en Albañilería General</h2>
+          <p>Somos especialistas en trabajos de albañilería y rehabilitación tanto en interior como en exterior.
+            Contamos con profesionales con amplia experiencia que garantizan los mejores acabados.</p>
+          <p>Trabajamos para particulares, comunidades de vecinos y empresas en Córdoba y provincia.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check-circle"></i> Alicatados y solados</li>
+            <li><i class="fa-solid fa-check-circle"></i> Yesos y escayolas</li>
+            <li><i class="fa-solid fa-check-circle"></i> Tabiquería y pladur</li>
+            <li><i class="fa-solid fa-check-circle"></i> Reformas integrales</li>
+            <li><i class="fa-solid fa-check-circle"></i> Rehabilitación de edificios</li>
+            <li><i class="fa-solid fa-check-circle"></i> Pequeñas reformas</li>
+          </ul>
+          <a href="contacto.html" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Pedir presupuesto
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PINTURA ── -->
+  <section class="service-section reverse" id="pintura">
+    <div class="container">
+      <div class="service-section-inner">
+        <div class="service-section-icon-wrapper reveal-right">
+          <i class="fa-solid fa-paintbrush service-big-icon"></i>
+          <div class="service-accent-icon"><i class="fa-solid fa-paintbrush"></i></div>
+        </div>
+        <div class="service-content reveal-left">
+          <span class="service-content-tag"><i class="fa-solid fa-paintbrush"></i> Pintura</span>
+          <h2>Pintura Interior y Exterior</h2>
+          <p>Transformamos cualquier espacio con acabados de alta calidad. Nuestro equipo de pintores
+            profesionales trabaja con los mejores materiales para garantizar un resultado duradero y estético.</p>
+          <p>Disponemos de maquinaria moderna para trabajos en altura y superficies de gran extensión.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check-circle"></i> Pintura de interiores</li>
+            <li><i class="fa-solid fa-check-circle"></i> Pintura de fachadas</li>
+            <li><i class="fa-solid fa-check-circle"></i> Acabados decorativos</li>
+            <li><i class="fa-solid fa-check-circle"></i> Pintura industrial</li>
+            <li><i class="fa-solid fa-check-circle"></i> Barnizados y lacados</li>
+            <li><i class="fa-solid fa-check-circle"></i> Papel pintado</li>
+          </ul>
+          <a href="contacto.html" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Pedir presupuesto
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FONTANERÍA ── -->
+  <section class="service-section" id="fontaneria">
+    <div class="container">
+      <div class="service-section-inner">
+        <div class="service-section-icon-wrapper reveal-left">
+          <i class="fa-solid fa-droplet service-big-icon"></i>
+          <div class="service-accent-icon"><i class="fa-solid fa-droplet"></i></div>
+        </div>
+        <div class="service-content reveal-right">
+          <span class="service-content-tag"><i class="fa-solid fa-droplet"></i> Fontanería</span>
+          <h2>Fontanería en General</h2>
+          <p>Instalación, acometidas y reparación de todo tipo de instalaciones. Resolvemos cualquier
+            problema doméstico de fontanería con rapidez y garantía total.</p>
+          <p>Atendemos urgencias de fontanería en Córdoba. Llámanos al 620 410 845.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check-circle"></i> Reparación de fugas</li>
+            <li><i class="fa-solid fa-check-circle"></i> Instalación de grifería</li>
+            <li><i class="fa-solid fa-check-circle"></i> Reparación de cisternas</li>
+            <li><i class="fa-solid fa-check-circle"></i> Instalación de calentadores</li>
+            <li><i class="fa-solid fa-check-circle"></i> Acometidas de agua</li>
+            <li><i class="fa-solid fa-check-circle"></i> Instalaciones completas</li>
+          </ul>
+          <a href="contacto.html" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Pedir presupuesto
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DESATASCOS ── -->
+  <section class="service-section reverse" id="desatascos">
+    <div class="container">
+      <div class="service-section-inner">
+        <div class="service-section-icon-wrapper reveal-right">
+          <i class="fa-solid fa-arrow-up-from-water-pump service-big-icon"></i>
+          <div class="service-accent-icon"><i class="fa-solid fa-arrow-up-from-water-pump"></i></div>
+        </div>
+        <div class="service-content reveal-left">
+          <span class="service-content-tag"><i class="fa-solid fa-arrow-up-from-water-pump"></i> Desatascos</span>
+          <h2>Desatascos en Córdoba</h2>
+          <p>Solucionamos cualquier atasco en tuberías y alcantarillado de forma rápida y eficiente.
+            Disponemos de equipos de última generación para detectar y resolver el problema sin obras.</p>
+          <p>Servicio urgente disponible. Te atendemos cuando nos necesitas.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check-circle"></i> Desatasco de tuberías</li>
+            <li><i class="fa-solid fa-check-circle"></i> Limpieza de alcantarillado</li>
+            <li><i class="fa-solid fa-check-circle"></i> Desatasco de bajantes</li>
+            <li><i class="fa-solid fa-check-circle"></i> Limpieza de fosas sépticas</li>
+            <li><i class="fa-solid fa-check-circle"></i> Cámara de inspección</li>
+            <li><i class="fa-solid fa-check-circle"></i> Servicio urgente 24/7</li>
+          </ul>
+          <a href="contacto.html" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Pedir presupuesto
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ELECTRICIDAD ── -->
+  <section class="service-section" id="electricidad">
+    <div class="container">
+      <div class="service-section-inner">
+        <div class="service-section-icon-wrapper reveal-left">
+          <i class="fa-solid fa-bolt service-big-icon"></i>
+          <div class="service-accent-icon"><i class="fa-solid fa-bolt"></i></div>
+        </div>
+        <div class="service-content reveal-right">
+          <span class="service-content-tag"><i class="fa-solid fa-bolt"></i> Electricidad</span>
+          <h2>Electricidad e Instalaciones</h2>
+          <p>Reparaciones e instalaciones eléctricas en general. Contamos con electricistas homologados
+            para garantizar toda la seguridad en los trabajos realizados.</p>
+          <p>Realizamos proyectos eléctricos desde cero y ampliaciones de instalaciones existentes.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check-circle"></i> Montajes de cuadros eléctricos</li>
+            <li><i class="fa-solid fa-check-circle"></i> Cambio de potencia</li>
+            <li><i class="fa-solid fa-check-circle"></i> Instalaciones de iluminación</li>
+            <li><i class="fa-solid fa-check-circle"></i> Instalación de porteros</li>
+            <li><i class="fa-solid fa-check-circle"></i> Antenas y domótica</li>
+            <li><i class="fa-solid fa-check-circle"></i> Instalaciones industriales</li>
+          </ul>
+          <a href="contacto.html" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Pedir presupuesto
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TRABAJOS VERTICALES ── -->
+  <section class="service-section reverse" id="verticales">
+    <div class="container">
+      <div class="service-section-inner">
+        <div class="service-section-icon-wrapper reveal-right">
+          <i class="fa-solid fa-hard-hat service-big-icon"></i>
+          <div class="service-accent-icon"><i class="fa-solid fa-hard-hat"></i></div>
+        </div>
+        <div class="service-content reveal-left">
+          <span class="service-content-tag"><i class="fa-solid fa-hard-hat"></i> Trabajos Verticales</span>
+          <h2>Trabajos Verticales en Córdoba</h2>
+          <p>Especialistas en trabajos en altura con los más altos estándares de seguridad. Accedemos
+            a zonas de difícil acceso sin necesidad de costosos andamiajes.</p>
+          <p>Contamos con operarios formados y certificados en trabajos verticales.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check-circle"></i> Reparación de fachadas</li>
+            <li><i class="fa-solid fa-check-circle"></i> Trabajos en cubiertas</li>
+            <li><i class="fa-solid fa-check-circle"></i> Impermeabilizaciones</li>
+            <li><i class="fa-solid fa-check-circle"></i> Limpieza de fachadas</li>
+            <li><i class="fa-solid fa-check-circle"></i> Zonas de difícil acceso</li>
+            <li><i class="fa-solid fa-check-circle"></i> Trabajos con rappel</li>
+          </ul>
+          <a href="contacto.html" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Pedir presupuesto
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AIRES ACONDICIONADOS ── -->
+  <section class="service-section" id="aires">
+    <div class="container">
+      <div class="service-section-inner">
+        <div class="service-section-icon-wrapper reveal-left">
+          <i class="fa-solid fa-wind service-big-icon"></i>
+          <div class="service-accent-icon"><i class="fa-solid fa-wind"></i></div>
+        </div>
+        <div class="service-content reveal-right">
+          <span class="service-content-tag"><i class="fa-solid fa-wind"></i> Aires Acondicionados</span>
+          <h2>Instalación y Mantenimiento de Aires</h2>
+          <p>Instalamos, reparamos y hacemos el mantenimiento de todo tipo de sistemas de climatización.
+            Trabajamos con todas las marcas y modelos del mercado.</p>
+          <p>En Córdoba el aire acondicionado es esencial. Asegúrate de que el tuyo funcione perfectamente.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check-circle"></i> Instalación de splits</li>
+            <li><i class="fa-solid fa-check-circle"></i> Sistemas multisplit</li>
+            <li><i class="fa-solid fa-check-circle"></i> Bomba de calor</li>
+            <li><i class="fa-solid fa-check-circle"></i> Mantenimiento preventivo</li>
+            <li><i class="fa-solid fa-check-circle"></i> Reparación y recarga</li>
+            <li><i class="fa-solid fa-check-circle"></i> Todas las marcas</li>
+          </ul>
+          <a href="contacto.html" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Pedir presupuesto
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MANTENIMIENTO ── -->
+  <section class="service-section reverse" id="mantenimiento">
+    <div class="container">
+      <div class="service-section-inner">
+        <div class="service-section-icon-wrapper reveal-right">
+          <i class="fa-solid fa-wrench service-big-icon"></i>
+          <div class="service-accent-icon"><i class="fa-solid fa-wrench"></i></div>
+        </div>
+        <div class="service-content reveal-left">
+          <span class="service-content-tag"><i class="fa-solid fa-wrench"></i> Mantenimiento</span>
+          <h2>Mantenimiento Integral</h2>
+          <p>Ofrecemos un servicio de mantenimiento integral para viviendas, comunidades de vecinos y
+            locales comerciales. Prevenimos averías y mantenemos todo en perfecto estado.</p>
+          <p>Contratos de mantenimiento adaptados a tus necesidades con revisiones periódicas.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check-circle"></i> Mantenimiento de viviendas</li>
+            <li><i class="fa-solid fa-check-circle"></i> Mantenimiento de comunidades</li>
+            <li><i class="fa-solid fa-check-circle"></i> Mantenimiento de locales</li>
+            <li><i class="fa-solid fa-check-circle"></i> Revisiones periódicas</li>
+            <li><i class="fa-solid fa-check-circle"></i> Reparaciones urgentes</li>
+            <li><i class="fa-solid fa-check-circle"></i> Piscinas y jardines</li>
+          </ul>
+          <a href="contacto.html" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Pedir presupuesto
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <h2>¿Necesitas alguno de estos servicios?</h2>
+        <p>Contacta con nosotros y te enviamos un presupuesto detallado y sin compromiso.</p>
+        <div class="cta-actions">
+          <a href="contacto.html" class="btn btn-white">
+            <i class="fa-solid fa-paper-plane"></i>
+            Solicitar presupuesto
+          </a>
+          <a href="tel:620410845" class="btn btn-outline-white">
+            <i class="fa-solid fa-phone"></i>
+            620 410 845
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <img src="LOGO-multi.png" alt="Multiservicios Antonio León" />
+            <div class="footer-logo-text">
+              <span class="brand-name">Multiservicios</span>
+              <span class="brand-sub">Antonio León</span>
+            </div>
+          </div>
+          <p class="footer-desc">Empresa de reformas y servicios del hogar en Córdoba. Más de 15 años de experiencia.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/Multiservicios-Antonio-Le%C3%B3n-901706679883966/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://wa.me/34620410845" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="mailto:multiserviciosala@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul class="footer-links">
+            <li><a href="#albanileria"><i class="fa-solid fa-chevron-right"></i> Albañilería</a></li>
+            <li><a href="#pintura"><i class="fa-solid fa-chevron-right"></i> Pintura</a></li>
+            <li><a href="#fontaneria"><i class="fa-solid fa-chevron-right"></i> Fontanería</a></li>
+            <li><a href="#desatascos"><i class="fa-solid fa-chevron-right"></i> Desatascos</a></li>
+            <li><a href="#electricidad"><i class="fa-solid fa-chevron-right"></i> Electricidad</a></li>
+            <li><a href="#verticales"><i class="fa-solid fa-chevron-right"></i> Trabajos verticales</a></li>
+            <li><a href="#aires"><i class="fa-solid fa-chevron-right"></i> Aires acondicionados</a></li>
+            <li><a href="#mantenimiento"><i class="fa-solid fa-chevron-right"></i> Mantenimiento</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Inicio</a></li>
+            <li><a href="nosotros.html"><i class="fa-solid fa-chevron-right"></i> Nosotros</a></li>
+            <li><a href="servicios.html"><i class="fa-solid fa-chevron-right"></i> Servicios</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-chevron-right"></i> Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-map-marker-alt"></i>
+            <span>C/ Úbeda Bloque Nº 12 2-1, Córdoba</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <a href="tel:620410845">620 410 845</a>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:multiserviciosala@gmail.com">multiserviciosala@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Multiservicios Antonio León · Todos los derechos reservados</span>
+        <span>Diseñado con <span style="color:var(--color-accent)">♥</span> en Córdoba</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/34620410845?text=Hola,%20me%20gustar%C3%ADa%20solicitar%20un%20presupuesto."
+     class="whatsapp-float" target="_blank" rel="noopener">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="wa-text">¿Hablamos?</span>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

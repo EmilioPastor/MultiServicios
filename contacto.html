@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contacta con Multiservicios Antonio León en Córdoba. Solicita tu presupuesto sin compromiso. Tel: 620 410 845. Email: multiserviciosala@gmail.com." />
+  <title>Contacto | Multiservicios Antonio León · Córdoba</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    .map-section {
+      padding: 0;
+      height: 450px;
+      background: var(--color-gray-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .map-placeholder i {
+      font-size: 3rem;
+      color: var(--color-accent);
+      position: relative;
+      z-index: 1;
+    }
+
+    .map-placeholder h3 {
+      color: var(--color-white);
+      font-size: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .map-placeholder p {
+      color: rgba(255,255,255,0.7);
+      position: relative;
+      z-index: 1;
+    }
+
+    .map-placeholder a {
+      position: relative;
+      z-index: 1;
+    }
+
+    .faq-section {
+      padding: 5rem 0;
+      background: var(--color-gray-light);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .faq-item {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .faq-item:hover {
+      border-color: rgba(249,115,22,0.15);
+      transform: translateY(-2px);
+    }
+
+    .faq-item h4 {
+      color: var(--color-dark);
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .faq-item h4 i {
+      color: var(--color-accent);
+      font-size: 0.9rem;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+    }
+
+    .faq-item p {
+      color: var(--color-gray);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .faq-grid { grid-template-columns: 1fr; }
+      .map-section { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="LOGO-multi.png" alt="Multiservicios Antonio León" />
+          <div class="nav-logo-text">
+            <span class="brand-name">Multiservicios</span>
+            <span class="brand-sub">Antonio León · Córdoba</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html" class="active">Contacto</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="tel:620410845" class="nav-phone">
+            <i class="fa-solid fa-phone"></i>
+            620 410 845
+          </a>
+          <a href="contacto.html" class="btn btn-primary">Presupuesto gratis</a>
+        </div>
+        <button class="hamburger" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <button class="mobile-menu-close"><i class="fa-solid fa-xmark fa-xl"></i></button>
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="tel:620410845" class="btn btn-primary" style="margin-top:1rem;">
+      <i class="fa-solid fa-phone"></i> 620 410 845
+    </a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-content">
+        <nav class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Contacto</span>
+        </nav>
+        <h1>Contacta con nosotros</h1>
+        <p>Pídenos presupuesto sin compromiso. Te respondemos en menos de 24 horas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto Principal -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Info de contacto -->
+        <div class="contact-info reveal-left">
+          <span class="section-tag">Estamos aquí para ayudarte</span>
+          <h2 style="margin-top: 1rem;">Hablemos de tu proyecto</h2>
+          <p>
+            ¿Tienes en mente una reforma o necesitas algún servicio de nuestro catálogo? Contacta con nosotros
+            y te asesoramos sin ningún coste. Nuestros presupuestos son siempre gratuitos y sin compromiso.
+          </p>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="contact-item-content">
+              <h4>Teléfono</h4>
+              <a href="tel:620410845">620 410 845</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="contact-item-content">
+              <h4>Email</h4>
+              <a href="mailto:multiserviciosala@gmail.com">multiserviciosala@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <i class="fa-solid fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-item-content">
+              <h4>Dirección</h4>
+              <p>C/ Úbeda Bloque Nº 12 2-1<br />Córdoba</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div class="contact-item-content">
+              <h4>WhatsApp</h4>
+              <a href="https://wa.me/34620410845?text=Hola,%20me%20gustar%C3%ADa%20solicitar%20un%20presupuesto." target="_blank">
+                Escríbenos por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <i class="fa-brands fa-facebook-f"></i>
+            </div>
+            <div class="contact-item-content">
+              <h4>Facebook</h4>
+              <a href="https://www.facebook.com/Multiservicios-Antonio-Le%C3%B3n-901706679883966/" target="_blank">
+                Multiservicios Antonio León
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick CTA -->
+          <div style="margin-top: 2rem; padding: 1.75rem; background: linear-gradient(135deg, var(--color-dark), var(--color-primary)); border-radius: var(--radius);">
+            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 1rem;">
+              <strong style="color: var(--color-white);">¿Urgencia?</strong><br />
+              Llámanos directamente y te atendemos al momento.
+            </p>
+            <a href="tel:620410845" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              <i class="fa-solid fa-phone"></i>
+              Llamar: 620 410 845
+            </a>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="contact-form-wrapper reveal-right">
+          <h3>Solicitar presupuesto</h3>
+          <p class="form-subtitle">Rellena el formulario y nos pondremos en contacto contigo lo antes posible.</p>
+
+          <form class="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+              </div>
+              <div class="form-group">
+                <label for="apellidos">Apellidos</label>
+                <input type="text" id="apellidos" name="apellidos" placeholder="Tus apellidos" />
+              </div>
+              <div class="form-group">
+                <label for="telefono">Teléfono *</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="600 000 000" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="tu@email.com" />
+              </div>
+              <div class="form-group full">
+                <label for="servicio">Servicio que necesitas</label>
+                <select id="servicio" name="servicio">
+                  <option value="">-- Selecciona un servicio --</option>
+                  <option value="albanileria">Albañilería</option>
+                  <option value="pintura">Pintura</option>
+                  <option value="fontaneria">Fontanería</option>
+                  <option value="desatascos">Desatascos</option>
+                  <option value="electricidad">Electricidad</option>
+                  <option value="verticales">Trabajos verticales</option>
+                  <option value="aires">Aires acondicionados</option>
+                  <option value="mantenimiento">Mantenimiento</option>
+                  <option value="otro">Otro / No sé aún</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="mensaje">Cuéntanos qué necesitas *</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Describe brevemente tu proyecto o la reparación que necesitas..." required></textarea>
+              </div>
+            </div>
+
+            <p style="font-size: 0.8rem; color: var(--color-gray); margin: 1rem 0;">
+              <i class="fa-solid fa-lock" style="color: var(--color-accent);"></i>
+              Tus datos están protegidos y no se comparten con terceros.
+            </p>
+
+            <button type="submit" class="btn btn-primary form-submit">
+              <i class="fa-solid fa-paper-plane"></i>
+              Enviar solicitud
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Mapa -->
+  <div class="map-section">
+    <div class="map-placeholder">
+      <i class="fa-solid fa-map-location-dot"></i>
+      <h3>Córdoba, Andalucía</h3>
+      <p>Prestamos servicio en toda Córdoba y la provincia.<br />Trabajamos en toda Andalucía bajo petición.</p>
+      <a href="https://maps.google.com/?q=Córdoba,+España" target="_blank" rel="noopener" class="btn btn-primary">
+        <i class="fa-solid fa-diamond-turn-right"></i>
+        Cómo llegar
+      </a>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Preguntas frecuentes</span>
+        <h2 class="section-title">Resolvemos tus <span>dudas</span></h2>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item reveal" data-delay="0">
+          <h4><i class="fa-solid fa-circle-question"></i> ¿El presupuesto es gratuito?</h4>
+          <p>Sí, todos nuestros presupuestos son completamente gratuitos y sin ningún tipo de compromiso. Puedes solicitarlos sin coste alguno.</p>
+        </div>
+        <div class="faq-item reveal" data-delay="100">
+          <h4><i class="fa-solid fa-circle-question"></i> ¿En qué zonas trabajáis?</h4>
+          <p>Trabajamos principalmente en Córdoba capital y la provincia. Para proyectos en el resto de Andalucía, consúltanos sin compromiso.</p>
+        </div>
+        <div class="faq-item reveal" data-delay="200">
+          <h4><i class="fa-solid fa-circle-question"></i> ¿Cuánto tardan en responder?</h4>
+          <p>Intentamos responder a todas las consultas en menos de 24 horas. Para urgencias, llama directamente al 620 410 845.</p>
+        </div>
+        <div class="faq-item reveal" data-delay="300">
+          <h4><i class="fa-solid fa-circle-question"></i> ¿Atendéis particulares y empresas?</h4>
+          <p>Sí, trabajamos tanto para particulares como para comunidades de vecinos, empresas y locales comerciales.</p>
+        </div>
+        <div class="faq-item reveal" data-delay="0">
+          <h4><i class="fa-solid fa-circle-question"></i> ¿Los trabajos tienen garantía?</h4>
+          <p>Todos nuestros trabajos están garantizados. Utilizamos materiales de primera calidad y cuidamos cada detalle para asegurar la durabilidad.</p>
+        </div>
+        <div class="faq-item reveal" data-delay="100">
+          <h4><i class="fa-solid fa-circle-question"></i> ¿Atienden urgencias?</h4>
+          <p>Para urgencias como fugas de agua o averías eléctricas, llámanos directamente al 620 410 845 e intentaremos atenderte lo antes posible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <h2>¿Tienes un proyecto en mente?</h2>
+        <p>No lo pienses más. Llámanos o escríbenos y nos encargamos de todo.</p>
+        <div class="cta-actions">
+          <a href="tel:620410845" class="btn btn-white">
+            <i class="fa-solid fa-phone"></i>
+            620 410 845
+          </a>
+          <a href="https://wa.me/34620410845" target="_blank" class="btn btn-outline-white">
+            <i class="fa-brands fa-whatsapp"></i>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <img src="LOGO-multi.png" alt="Multiservicios Antonio León" />
+            <div class="footer-logo-text">
+              <span class="brand-name">Multiservicios</span>
+              <span class="brand-sub">Antonio León</span>
+            </div>
+          </div>
+          <p class="footer-desc">Empresa de reformas y servicios del hogar en Córdoba. Más de 15 años de experiencia.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/Multiservicios-Antonio-Le%C3%B3n-901706679883966/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://wa.me/34620410845" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="mailto:multiserviciosala@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul class="footer-links">
+            <li><a href="servicios.html#albanileria"><i class="fa-solid fa-chevron-right"></i> Albañilería</a></li>
+            <li><a href="servicios.html#pintura"><i class="fa-solid fa-chevron-right"></i> Pintura</a></li>
+            <li><a href="servicios.html#fontaneria"><i class="fa-solid fa-chevron-right"></i> Fontanería</a></li>
+            <li><a href="servicios.html#electricidad"><i class="fa-solid fa-chevron-right"></i> Electricidad</a></li>
+            <li><a href="servicios.html#aires"><i class="fa-solid fa-chevron-right"></i> Aires acondicionados</a></li>
+            <li><a href="servicios.html#mantenimiento"><i class="fa-solid fa-chevron-right"></i> Mantenimiento</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Inicio</a></li>
+            <li><a href="nosotros.html"><i class="fa-solid fa-chevron-right"></i> Nosotros</a></li>
+            <li><a href="servicios.html"><i class="fa-solid fa-chevron-right"></i> Servicios</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-chevron-right"></i> Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-map-marker-alt"></i>
+            <span>C/ Úbeda Bloque Nº 12 2-1, Córdoba</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <a href="tel:620410845">620 410 845</a>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:multiserviciosala@gmail.com">multiserviciosala@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Multiservicios Antonio León · Todos los derechos reservados</span>
+        <span>Diseñado con <span style="color:var(--color-accent)">♥</span> en Córdoba</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/34620410845?text=Hola,%20me%20gustar%C3%ADa%20solicitar%20un%20presupuesto."
+     class="whatsapp-float" target="_blank" rel="noopener">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="wa-text">¿Hablamos?</span>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
